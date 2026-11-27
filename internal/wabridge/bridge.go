@@ -34,6 +34,7 @@ type Bridge struct {
 	// exit on this so the supervisor restarts it and prints a fresh QR code.
 	LoggedOut     chan struct{}
 	loggedOutOnce sync.Once
+	presenceOnce  sync.Once
 }
 
 // Open connects to the WhatsApp session database under dir. The session
@@ -107,6 +108,7 @@ func (b *Bridge) handleEvent(evt interface{}) {
 		b.handleHistorySync(v)
 	case *events.Connected:
 		b.Logger.Infof("Connected to WhatsApp")
+		b.startPresencePulse()
 	case *events.LoggedOut:
 		b.Logger.Warnf("Device logged out; the WhatsApp session is no longer valid and a new QR scan is required")
 		b.loggedOutOnce.Do(func() { close(b.LoggedOut) })
