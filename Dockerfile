@@ -10,7 +10,7 @@
 #
 # Input formats cover what users realistically attach; the output is always
 # Opus in Ogg.
-FROM alpine:3.21 AS ffmpeg-build
+FROM alpine:3.25 AS ffmpeg-build
 RUN apk add --no-cache build-base pkgconf curl xz opus-dev binutils nasm
 RUN curl -fsSL https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz -o /tmp/ffmpeg.tar.xz \
  && tar -C / -xf /tmp/ffmpeg.tar.xz
@@ -67,7 +67,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/whatsapp-mcp ./cmd
 
 # ---------------------------------------------------------------------------
 # Stage 3: runtime
-FROM alpine:3.21
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates opus tzdata \
  && adduser -D -H -u 10001 app
 COPY --from=go-build /out/whatsapp-mcp /usr/local/bin/whatsapp-mcp

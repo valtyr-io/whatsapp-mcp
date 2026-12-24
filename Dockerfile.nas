@@ -16,7 +16,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/whatsapp-mcp ./cmd
 
 # ---------------------------------------------------------------------------
 # Stage 3: runtime
-FROM alpine:3.21
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata \
  && adduser -D -H -u 10001 app
 COPY --from=go-build /out/whatsapp-mcp /usr/local/bin/whatsapp-mcp
